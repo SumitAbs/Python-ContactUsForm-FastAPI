@@ -83,3 +83,38 @@ def send_3ds_request(card_data: dict, callback_url: str):
     except URLError as e:
         # Handling network level errors
         return {"error": str(e.reason)}
+    
+    
+def sync_payment_status(pay_id: str, db: Session):
+    """
+    Background utility to fetch the latest status from Paystrax 
+    and force-update the database for a specific transaction.
+    """
+    entity_id = "8ac7a4c86a304582016a30b41682019b"
+    # Use the /v1/threeDSecure/{id} endpoint for detailed 3DS status
+    url = f"https://eu-test.oppwa.com/v1/threeDSecure/{pay_id}?entityId={entity_id}"
+    
+    try:
+        req = urllib.request.Request(url)
+        # Using your professional Bearer token
+        req.add_header('Authorization', 'Bearer OGFjN2E0Yzg2YTMwNDU4MjAxNmEzMGI0MTZlMjAxOWZ8QmJkdXdacGg5TUhMbTV0dzplbkw=')
+        req.get_method = lambda: 'GET'
+        
+        with urllib.request.urlopen(req) as response:
+            gateway_data = json.loads(response.read())
+            
+        result = gateway_data.get('result', {})
+        new_code = result.get('code')
+        new_desc = result.get('description')
+
+        # Update the Database record
+        db.query(PaymentLog).filter(PaymentLog.pay_id == pay_id).update({
+            "status_code": new_code,
+            "status_desc": new_desc,
+            "full_response": json.dumps(gateway_data)
+        })
+        db.commit()
+        return True, new_desc
+    except Exception as e:
+        return False, str(e)
+    

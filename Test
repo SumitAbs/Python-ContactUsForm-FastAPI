@@ -1,0 +1,441 @@
+Microsoft Windows [Version 10.0.19045.6466]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Abstain>ipconfig /displaydns
+
+Windows IP Configuration
+
+    1.0.0.127.in-addr.arpa
+    ----------------------------------------
+    Record Name . . . . . : 1.0.0.127.in-addr.arpa.
+    Record Type . . . . . : 12
+    Time To Live  . . . . : 0
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    PTR Record  . . . . . : localhost
+
+
+    1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
+    ----------------------------------------
+    Record Name . . . . . : 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa.
+    Record Type . . . . . : 12
+    Time To Live  . . . . : 0
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    PTR Record  . . . . . : localhost
+
+
+    bx-ring.msedge.net
+    ----------------------------------------
+    Record Name . . . . . : bx-ring.msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : bx-ring.bx-9999.bx-msedge.net
+
+
+    Record Name . . . . . : bx-ring.bx-9999.bx-msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : bx-9999.bx-dc-msedge.net
+
+
+    Record Name . . . . . : bx-9999.bx-dc-msedge.net
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2603:1061:10:2::254
+
+
+    Record Name . . . . . : bx-9999.bx-dc-msedge.net
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2603:1061:10:3::254
+
+
+    bx-ring.msedge.net
+    ----------------------------------------
+    Record Name . . . . . : bx-ring.msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : bx-ring.bx-9999.bx-msedge.net
+
+
+    Record Name . . . . . : bx-ring.bx-9999.bx-msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : bx-9999.bx-dc-msedge.net
+
+
+    Record Name . . . . . : bx-9999.bx-dc-msedge.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 150.171.75.254
+
+
+    Record Name . . . . . : bx-9999.bx-dc-msedge.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 50
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 150.171.76.254
+
+
+    caa.omaniservers.com
+    ----------------------------------------
+    No records of type AAAA
+
+
+    caa.omaniservers.com
+    ----------------------------------------
+    Record Name . . . . . : caa.omaniservers.com
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 0
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 109.203.109.56
+
+
+    localhost
+    ----------------------------------------
+    Record Name . . . . . : localhost
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 1200
+    Data Length . . . . . : 4
+    Section . . . . . . . : Question
+    A (Host) Record . . . : 127.0.0.1
+
+
+    localhost
+    ----------------------------------------
+    Record Name . . . . . : localhost
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 1200
+    Data Length . . . . . : 16
+    Section . . . . . . . : Question
+    AAAA Record . . . . . : ::1
+
+
+    login.live.com
+    ----------------------------------------
+    Record Name . . . . . : login.live.com
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 2
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : login.msa.msidentity.com
+
+
+    Record Name . . . . . : login.msa.msidentity.com
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 2
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : www.tm.lg.prod.aadmsa.akadns.net
+
+
+    Record Name . . . . . : www.tm.lg.prod.aadmsa.akadns.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 2
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : prdv4a.aadg.msidentity.com
+
+
+    Record Name . . . . . : prdv4a.aadg.msidentity.com
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 2
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : www.tm.v4.a.prd.aadg.akadns.net
+
+
+    login.live.com
+    ----------------------------------------
+    Record Name . . . . . : login.live.com
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : login.msa.msidentity.com
+
+
+    Record Name . . . . . : login.msa.msidentity.com
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : www.tm.lg.prod.aadmsa.akadns.net
+
+
+    Record Name . . . . . : www.tm.lg.prod.aadmsa.akadns.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : prdv4a.aadg.msidentity.com
+
+
+    Record Name . . . . . : prdv4a.aadg.msidentity.com
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : www.tm.v4.a.prd.aadg.akadns.net
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 20.190.146.34
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 20.190.146.38
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 20.190.146.37
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 20.190.146.39
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 40.126.18.32
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 40.126.18.33
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 20.190.146.35
+
+
+    Record Name . . . . . : www.tm.v4.a.prd.aadg.akadns.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 93
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 20.190.146.33
+
+
+    spo-ring.msedge.net
+    ----------------------------------------
+    Record Name . . . . . : spo-ring.msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 51
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : spo-ring.spo-9999.spo-msedge.net
+
+
+    Record Name . . . . . : spo-ring.spo-9999.spo-msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 51
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : spo-9999.spo-msedge.net
+
+
+    Record Name . . . . . : spo-9999.spo-msedge.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 51
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 13.107.136.254
+
+
+    Record Name . . . . . : spo-9999.spo-msedge.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 51
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 13.107.138.254
+
+
+    pypi.org
+    ----------------------------------------
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 77538
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2a04:4e42:200::223
+
+
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 77538
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2a04:4e42:600::223
+
+
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 77538
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2a04:4e42:400::223
+
+
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 77538
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2a04:4e42::223
+
+
+    pypi.org
+    ----------------------------------------
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 77537
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 151.101.64.223
+
+
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 77537
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 151.101.0.223
+
+
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 77537
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 151.101.192.223
+
+
+    Record Name . . . . . : pypi.org
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 77537
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 151.101.128.223
+
+
+    t-ring.msedge.net
+    ----------------------------------------
+    Record Name . . . . . : t-ring.msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : t-ring.t-9999.t-msedge.net
+
+
+    Record Name . . . . . : t-ring.t-9999.t-msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : t-9999.t-msedge.net
+
+
+    Record Name . . . . . : t-9999.t-msedge.net
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2620:1ec:bdf::254
+
+
+    Record Name . . . . . : t-9999.t-msedge.net
+    Record Type . . . . . : 28
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 16
+    Section . . . . . . . : Answer
+    AAAA Record . . . . . : 2620:1ec:46::254
+
+
+    t-ring.msedge.net
+    ----------------------------------------
+    Record Name . . . . . : t-ring.msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : t-ring.t-9999.t-msedge.net
+
+
+    Record Name . . . . . : t-ring.t-9999.t-msedge.net
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : t-9999.t-msedge.net
+
+
+    Record Name . . . . . : t-9999.t-msedge.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 13.107.246.254
+
+
+    Record Name . . . . . : t-9999.t-msedge.net
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 1
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 13.107.213.254
+
+
+    56.109.203.109.in-addr.arpa
+    ----------------------------------------
+    Record Name . . . . . : 56.109.203.109.in-addr.arpa.
+    Record Type . . . . . : 12
+    Time To Live  . . . . : 0
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    PTR Record  . . . . . : caa.omaniservers.com
+

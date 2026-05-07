@@ -1,20 +1,174 @@
 <!DOCTYPE html>
-<html>
-<head><title>Paystrax Checkout</title></head>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | SoftPay</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .checkout-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        h2 {
+            margin: 0 0 1.5rem;
+            font-size: 1.5rem;
+            text-align: center;
+            color: #0f172a;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            ring: 2px solid #dbeafe;
+        }
+
+        .row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-pay {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.875rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-pay:hover {
+            background: #1d4ed8;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+        }
+    </style>
+</head>
+
 <body>
-    <h2>Card Payment</h2>
-    <form action="/checkout" method="post">
-        <input type="text" name="holder" placeholder="Card Holder" required><br>
-        <input type="text" name="number" placeholder="Card Number" required><br>
-        <input type="text" name="month" placeholder="MM" style="width:50px"> 
-        <input type="text" name="year" placeholder="YYYY" style="width:70px"><br>
-        <input type="text" name="cvv" placeholder="CVV" style="width:50px"><br>
-        <input type="text" name="amount" placeholder="Amount (e.g. 10.00)"><br>
-        <select name="brand">
-            <option value="VISA">VISA</option>
-            <option value="MASTER">MASTERCARD</option>
-        </select><br><br>
-        <button type="submit">Pay Now</button>
-    </form>
+    <div class="checkout-card">
+        <h2>Secure Payment</h2>
+        <form action="/checkout-3ds" method="POST" id="paymentForm">
+            <div class="form-group">
+                <label>Card Holder Name</label>
+                <input type="text" name="holder" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" id="cardNumber" name="number" placeholder="4200 0000 0000 0042" required>
+            </div>
+
+            <div class="row">
+                <div class="form-group" style="flex: 1;">
+                    <label>Month (MM)</label>
+                    <input type="text" name="expiryMonth" placeholder="05" maxlength="2" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Year (YYYY)</label>
+                    <input type="text" name="expiryYear" placeholder="2027" maxlength="4" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>CVV</label>
+                    <input type="password" name="cvv" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group" style="flex: 1;">
+                    <label>Amount (EUR)</label>
+                    <input type="text" name="amount" value="12.50" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Card Brand</label>
+                    <select name="paymentBrand">
+                        <option value="VISA">Visa</option>
+                        <option value="MASTER">Mastercard</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-pay">Confirm & Pay</button>
+        </form>
+    </div>
+
+    <script>
+        // Automatic formatting and validation to fix the "invalid or missing parameter" error
+        const cardInput = document.getElementById('cardNumber');
+
+        cardInput.addEventListener('input', (e) => {
+            // Remove any non-digits
+            let value = e.target.value.replace(/\D/g, '');
+            // Limit to 16 digits for Visa/Mastercard test cards
+            value = value.substring(0, 16);
+            // Add spacing for UI beauty only
+            const formatted = value.match(/.{1,4}/g)?.join(' ') || '';
+            e.target.value = formatted;
+        });
+
+        document.getElementById('paymentForm').onsubmit = function () {
+            // Remove spaces before sending to backend to match regex: ^[0-9]{8,32}$
+            cardInput.value = cardInput.value.replace(/\s+/g, '');
+        };
+    </script>
 </body>
+
 </html>

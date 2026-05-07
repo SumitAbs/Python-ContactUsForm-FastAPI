@@ -17,7 +17,8 @@ from pydantic import EmailStr
 from starlette.middleware.sessions import SessionMiddleware
 from datetime import datetime, timezone
 from utils.mailer import send_contact_email 
-from utils.paystrax_helper import send_payment_request, send_3ds_request
+
+from utils.paystrax_helper import send_payment_request, send_3ds_request, sync_payment_status
 import urllib.request
 # --- CONFIGURATION & CONSTANTS ---
 UPLOAD_BASE = "uploads"
@@ -360,52 +361,102 @@ async def initiate_3ds_payment(request: Request, db: Session = Depends(get_db)):
     return api_response
 
 # Step 2: Final Verification after Bank Redirection
+# Secure System
+# @app.get("/payment-callback")
+# async def handle_bank_redirection(id: str, db: Session = Depends(get_db)):
+#     """
+#     This route is triggered when the user returns from the bank page.
+#     It performs a final status check to confirm the payment was successful.
+#     """
+#     # Paystrax verification endpoint
+#     entity_id = "8ac7a4c86a304582016a30b41682019b"
+#     check_url = f"https://eu-test.oppwa.com/v1/payments/{id}?entityId={entity_id}"
+    
+#     try:
+#         req = urllib.request.Request(check_url)
+#         # Professional Bearer Token usage
+#         req.add_header('Authorization', 'Bearer OGFjN2E0Yzg2YTMwNDU4MjAxNmEzMGI0MTZlMjAxOWZ8QmJkdXdacGg5TUhMbTV0dzplbkw=')
+        
+#         with urllib.request.urlopen(req) as response:
+#             final_res = json.loads(response.read())
+
+#         # Extract results and update the existing database record
+#         result_data = final_res.get('result', {})
+#         status_code = result_data.get('code')
+#         status_desc = result_data.get('description')
+        
+#         db.query(PaymentLog).filter(PaymentLog.pay_id == id).update({
+#             "status_code": status_code,
+#             "status_desc": status_desc,
+#             "full_response": json.dumps(final_res)
+#         })
+#         db.commit()
+
+#         # UI Response based on success or failure
+#         is_success = status_code.startswith("000")
+#         color = "#28a745" if is_success else "#dc3545"
+        
+#         return HTMLResponse(content=f"""
+#             <div style="text-align:center; margin-top:100px; font-family: sans-serif;">
+#                 <h1 style="color:{color};">{status_desc}</h1>
+#                 <p>Transaction ID: {id}</p>
+#                 <a href="/payment-history" style="color:#007bff; text-decoration:none;">Return to Dashboard</a>
+#             </div>
+#         """)
+
+#     except Exception as e:
+#         return {"error": "Verification Failed", "message": str(e)}
+    
+# Localhost:
 @app.get("/payment-callback")
 async def handle_bank_redirection(id: str, db: Session = Depends(get_db)):
     """
-    This route is triggered when the user returns from the bank page.
-    It performs a final status check to confirm the payment was successful.
+    Step 2: Handles the return from the bank. 
+    It queries the final status from Paystrax and updates the DB.
     """
-    # Paystrax verification endpoint
+    # 1. Prepare the Dynamic Verification URL
     entity_id = "8ac7a4c86a304582016a30b41682019b"
-    check_url = f"https://eu-test.oppwa.com/v1/payments/{id}?entityId={entity_id}"
+    url = f"https://eu-test.oppwa.com/v1/threeDSecure/{id}?entityId={entity_id}"
     
     try:
-        req = urllib.request.Request(check_url)
-        # Professional Bearer Token usage
+        # 2. Setup the GET request with your Authorization Bearer
+        # Note: Use your valid Bearer token here
+        req = urllib.request.Request(url)
         req.add_header('Authorization', 'Bearer OGFjN2E0Yzg2YTMwNDU4MjAxNmEzMGI0MTZlMjAxOWZ8QmJkdXdacGg5TUhMbTV0dzplbkw=')
+        req.get_method = lambda: 'GET'
         
+        # 3. Execute the status check
         with urllib.request.urlopen(req) as response:
-            final_res = json.loads(response.read())
+            status_data = json.loads(response.read())
+            
+        # 4. Extract result and update the database
+        result_info = status_data.get('result', {})
+        final_code = result_info.get('code')
+        final_desc = result_info.get('description')
 
-        # Extract results and update the existing database record
-        result_data = final_res.get('result', {})
-        status_code = result_data.get('code')
-        status_desc = result_data.get('description')
-        
+        # Find the PENDING_3DS log and update it with the final result
         db.query(PaymentLog).filter(PaymentLog.pay_id == id).update({
-            "status_code": status_code,
-            "status_desc": status_desc,
-            "full_response": json.dumps(final_res)
+            "status_code": final_code,
+            "status_desc": final_desc,
+            "full_response": json.dumps(status_data)
         })
         db.commit()
 
-        # UI Response based on success or failure
-        is_success = status_code.startswith("000")
+        # 5. Show a professional success or failure message
+        is_success = final_code.startswith("000")
         color = "#28a745" if is_success else "#dc3545"
         
         return HTMLResponse(content=f"""
             <div style="text-align:center; margin-top:100px; font-family: sans-serif;">
-                <h1 style="color:{color};">{status_desc}</h1>
-                <p>Transaction ID: {id}</p>
-                <a href="/payment-history" style="color:#007bff; text-decoration:none;">Return to Dashboard</a>
+                <h1 style="color:{color};">{final_desc}</h1>
+                <p>Checkout ID: {id}</p>
+                <hr style="width:50%; margin:20px auto;">
+                <a href="/payment-history" style="text-decoration:none; color:#007bff;">View Dashboard</a>
             </div>
         """)
 
     except Exception as e:
-        return {"error": "Verification Failed", "message": str(e)}
-    
-
+        return {"error": "Verification Failed", "details": str(e)}
 #########################################################################################################
 #########################################################################################################
 #########################################################################################################
@@ -417,3 +468,15 @@ async def handle_bank_redirection(id: str, db: Session = Depends(get_db)):
 """
     PAYMENT VARIFICATION : PENDING STATUS
 """
+@app.get("/payment/sync/{pay_id}")
+async def force_sync_payment(pay_id: str, db: Session = Depends(get_db)):
+    """
+    Endpoint to manually trigger a re-verification if a payment 
+    status is incorrect or pending.
+    """
+    success, current_status = sync_payment_status(pay_id, db)
+    
+    if success:
+        return {"status": "Updated", "new_description": current_status}
+    else:
+        return {"status": "Error", "message": "Could not reach gateway"}
